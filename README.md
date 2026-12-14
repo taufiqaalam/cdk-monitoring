@@ -1,15 +1,18 @@
-# Welcome to your CDK TypeScript project!
+# AWS CDK CloudWatch dashboard prototype
 
-You should explore the contents of this project. It demonstrates a CDK app with an instance of a stack (`CloudwatchDashboardStack`)
-which contains an Amazon SQS queue that is subscribed to an Amazon SNS topic.
+An early TypeScript experiment exploring how AWS CloudWatch dashboards can be defined using infrastructure as code.
 
-The `cdk.json` file tells the CDK Toolkit how to execute your app.
+## Scope and status
 
-## Useful commands
+The stack in [lib/cloudwatch-dashboard-stack.ts](lib/cloudwatch-dashboard-stack.ts) creates a CloudWatch dashboard and a graph widget. Metric definitions and production monitoring controls are not yet implemented.
 
- * `npm run build`   compile typescript to js
- * `npm run watch`   watch for changes and compile
- * `npm run test`    perform the jest unit tests
- * `cdk deploy`      deploy this stack to your default AWS account/region
- * `cdk diff`        compare deployed stack with current state
- * `cdk synth`       emits the synthesized CloudFormation template
+**Status: legacy learning prototype, not production-ready.** The project uses AWS CDK v1 and older dependencies. The dependency manifest does not currently declare the CloudWatch package imported by the stack. Build and deployment have not been verified against a supported toolchain.
+
+## Next steps
+
+- Migrate to a supported AWS CDK v2 release and Node.js toolchain.
+- Add synthetic example metrics, alarms and automated infrastructure tests.
+- Review dependency security and validate the synthesised CloudFormation template.
+- Document deployment and cleanup in an isolated sandbox account.
+
+Do not deploy this legacy example into a production account. No customer environment or credentials are required to review the source.
